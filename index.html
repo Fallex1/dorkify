@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dorkify - Google Dorking Helper</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fg: #1C1917;
+            --muted: #57534E;
+            --border: #E7E5E4;
+            --surface: #FAFAF9;
+            --accent: #78716C;
+            --accent-hover: #57534E;
+            --success: #65A30D;
+            --warning: #CA8A04;
+            --error: #DC2626;
+            --focus-ring: 0 0 0 2px #FAFAF9, 0 0 0 4px #78716C;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--surface);
+            color: var(--fg);
+            line-height: 1.8;
+            font-size: 17px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        h1, h2, h3 { font-family: 'Libre Baskerville', serif; color: var(--fg); }
+        
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            width: 100%;
+            flex: 1;
+        }
+        header { padding: 24px 0; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+        h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.015em; }
+        
+        /* Grid for Desktop */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 48px;
+        }
+        @media (min-width: 1024px) {
+            .main-grid { grid-template-columns: 1.4fr 1fr; }
+            .preview-sticky { position: sticky; top: 24px; }
+        }
+
+        /* Components */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 36px;
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+        input[type="text"] {
+            width: 100%;
+            height: 48px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px; /* Prevents iOS zoom */
+            color: var(--fg);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+        }
+        
+        /* Chips */
+        .chip-group { margin-bottom: 24px; }
+        .chip-group-title { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+        }
+        .chip:hover { background: var(--surface); border-color: var(--muted); }
+        .chip.selected {
+            background: var(--accent);
+            color: var(--surface);
+            border-color: var(--accent);
+        }
+        .operator-input-container { margin-top: 8px; margin-left: 4px; }
+        .operator-input {
+            height: 36px;
+            font-size: 14px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            width: 200px;
+        }
+
+        /* Preview */
+        .preview-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 24px;
+            min-height: 120px;
+            font-family: 'Source Code Pro', monospace;
+            font-size: 15px;
+            word-break: break-all;
+            margin-bottom: 24px;
+        }
+        .actions { display: flex; gap: 12px; }
+        button {
+            height: 48px;
+            padding: 0 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--surface);
+            border-color: var(--accent);
+        }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover { background: var(--surface); }
+        .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* Presets */
+        .preset-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .preset-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            font-size: 13px;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .preset-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Footer */
+        footer {
+            padding: 48px 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Dorkify</h1>
+            <p style="color: var(--muted);">Build advanced Google search queries without memorizing syntax.</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Column: Form & Operators -->
+            <div class="form-section">
+                <div class="card">
+                    <label for="keyword">Keyword (Required)</label>
+                    <input type="text" id="keyword" placeholder="e.g. climate adaptation" autocomplete="off">
+                    
+                    <div style="margin-top: 24px;">
+                        <label for="exact-phrase">Exact Phrase</label>
+                        <input type="text" id="exact-phrase" placeholder="e.g. \"annual report\"" autocomplete="off">
+                    </div>
+
+                    <div style="margin-top: 24px;">
+                        <label for="exclude-words">Exclude Words</label>
+                        <input type="text" id="exclude-words" placeholder="e.g. jobs career" autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="chip-group">
+                        <div class="chip-group-title">Phrase & Logic</div>
+                        <div class="chips" id="chips-logic"></div>
+                    </div>
+                    <div class="chip-group">
+                        <div class="chip-group-title">Where to Look</div>
+                        <div class="chips" id="chips-where"></div>
+                    </div>
+                    <div class="chip-group">
+                        <div class="chip-group-title">What Kind</div>
+                        <div class="chips" id="chips-kind"></div>
+                    </div>
+                    <div class="chip-group">
+                        <div class="chip-group-title">When</div>
+                        <div class="chips" id="chips-when"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <label>Presets</label>
+                    <div class="preset-list" id="preset-list"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Preview & Actions -->
+            <div class="preview-sticky">
+                <div class="card">
+                    <label>Live Query Preview</label>
+                    <div class="preview-box" id="query-preview" aria-live="polite">Start typing to see your query...</div>
+                    
+                    <div class="actions">
+                        <button class="btn-secondary" id="copy-btn" disabled>Copy</button>
+                        <a href="#" target="_blank" rel="noopener noreferrer" style="flex:1; text-decoration:none;" id="open-link">
+                            <button class="btn-primary" id="open-btn" disabled style="width:100%">Open in Google</button>
+                        </a>
+                    </div>
+                    <div id="validation-msg" style="margin-top: 12px; font-size: 13px; color: var(--error); min-height: 20px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>Dorkify is a static, client-side tool. No data is stored or sent to any server.</p>
+        <p>Use responsibly. Only audit domains you own or are authorized to test.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

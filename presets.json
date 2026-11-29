@@ -1,0 +1,46 @@
+[
+  {
+    "group": "Study",
+    "id": "lecture_notes",
+    "name": "Lecture notes and papers",
+    "pattern": "{topic} filetype:pdf",
+    "fields": ["topic"]
+  },
+  {
+    "group": "Study",
+    "id": "slides",
+    "name": "Slides on a topic",
+    "pattern": "{topic} (filetype:ppt OR filetype:pptx)",
+    "fields": ["topic"]
+  },
+  {
+    "group": "Research",
+    "id": "official_sources",
+    "name": "Official and academic sources",
+    "pattern": "{topic} (site:.gov OR site:.edu)",
+    "fields": ["topic"]
+  },
+  {
+    "group": "Research",
+    "id": "indonesian_gov",
+    "name": "Indonesian government sources",
+    "pattern": "{topic} site:go.id",
+    "fields": ["topic"]
+  },
+  {
+    "group": "Webmaster and SEO",
+    "id": "indexed_pages",
+    "name": "What Google has indexed",
+    "pattern": "site:{domain}",
+    "fields": ["domain"],
+    "warning": "Check only domains you own or are authorized to test."
+  },
+  {
+    "group": "Own-site exposure check",
+    "id": "exposed_logs",
+    "name": "Logs, backups and database dumps",
+    "pattern": "site:{domain} (filetype:log OR filetype:bak OR filetype:sql)",
+    "fields": ["domain"],
+    "warning": "Check only domains you own or are authorized to test."
+  }
+]

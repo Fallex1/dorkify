@@ -1,0 +1,191 @@
+[
+  {
+    "id": "lecture-notes",
+    "group": "Study",
+    "label": "Lecture notes and papers",
+    "pattern": "{topic} filetype:pdf",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+  },
+  {
+    "id": "slides",
+    "group": "Study",
+    "label": "Slides on a topic",
+    "pattern": "{topic} (filetype:ppt OR filetype:pptx)",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "filetype", "values": ["ppt", "pptx"] }]
+  },
+  {
+    "id": "official-academic",
+    "group": "Research",
+    "label": "Official and academic sources",
+    "pattern": "{topic} (site:.gov OR site:.edu)",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "site", "values": [".gov", ".edu"] }]
+  },
+  {
+    "id": "indonesian-gov",
+    "group": "Research",
+    "label": "Indonesian government sources",
+    "pattern": "{topic} site:go.id",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "site", "values": ["go.id"] }]
+  },
+  {
+    "id": "recent-coverage",
+    "group": "Research",
+    "label": "Recent coverage only",
+    "pattern": "{topic} after:2025-01-01",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "after", "values": ["2025-01-01"] }]
+  },
+  {
+    "id": "quote-original",
+    "group": "Research",
+    "label": "Original wording of a quote",
+    "pattern": "\"{phrase}\"",
+    "fields": ["phrase"],
+    "keywords": "",
+    "exactPhrase": "{phrase}",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": []
+  },
+  {
+    "id": "reviews-no-ads",
+    "group": "Shopping",
+    "label": "Reviews without ads",
+    "pattern": "{product} review -ads -sponsored",
+    "fields": ["product"],
+    "keywords": "{product} review",
+    "exactPhrase": "",
+    "excludeWords": ["ads", "sponsored"],
+    "excludeSites": [],
+    "operators": []
+  },
+  {
+    "id": "manuals",
+    "group": "Shopping",
+    "label": "Manuals and spec sheets",
+    "pattern": "{product} (manual OR datasheet) filetype:pdf",
+    "fields": ["product"],
+    "keywords": "{product} (manual OR datasheet)",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+  },
+  {
+    "id": "company-jobs",
+    "group": "Careers",
+    "label": "Job pages on a company site",
+    "pattern": "site:{domain} (intitle:careers OR intitle:jobs)",
+    "fields": ["domain"],
+    "keywords": "",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [
+      { "id": "site", "values": ["{domain}"] },
+      { "id": "intitle", "values": ["careers", "jobs"] }
+    ]
+  },
+  {
+    "id": "github-code",
+    "group": "Developers",
+    "label": "Code on GitHub",
+    "pattern": "{topic} site:github.com",
+    "fields": ["topic"],
+    "keywords": "{topic}",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "site", "values": ["github.com"] }]
+  },
+  {
+    "id": "error-fix",
+    "group": "Developers",
+    "label": "Fix an error message",
+    "pattern": "\"{error}\" (site:stackoverflow.com OR site:github.com)",
+    "fields": ["error"],
+    "keywords": "",
+    "exactPhrase": "{error}",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "site", "values": ["stackoverflow.com", "github.com"] }]
+  },
+  {
+    "id": "city-itinerary",
+    "group": "Travel",
+    "label": "City itineraries",
+    "pattern": "{city} itinerary filetype:pdf",
+    "fields": ["city"],
+    "keywords": "{city} itinerary",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+  },
+  {
+    "id": "indexed-pages",
+    "group": "Webmaster and SEO",
+    "label": "What Google has indexed",
+    "pattern": "site:{domain}",
+    "fields": ["domain"],
+    "keywords": "",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [{ "id": "site", "values": ["{domain}"] }]
+  },
+  {
+    "id": "own-backups",
+    "group": "Own-site exposure check",
+    "label": "Logs, backups and database dumps",
+    "pattern": "site:{domain} (filetype:log OR filetype:bak OR filetype:sql)",
+    "fields": ["domain"],
+    "keywords": "",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [
+      { "id": "site", "values": ["{domain}"] },
+      { "id": "filetype", "values": ["log", "bak", "sql"] }
+    ]
+  },
+  {
+    "id": "own-admin",
+    "group": "Own-site exposure check",
+    "label": "Indexed admin and login pages",
+    "pattern": "site:{domain} (inurl:admin OR inurl:login)",
+    "fields": ["domain"],
+    "keywords": "",
+    "exactPhrase": "",
+    "excludeWords": [],
+    "excludeSites": [],
+    "operators": [
+      { "id": "site", "values": ["{domain}"] },
+      { "id": "inurl", "values": ["admin", "login"] }
+    ]
+  }
+]

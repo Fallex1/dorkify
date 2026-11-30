@@ -7,33 +7,42 @@
     "example": "\"climate adaptation plan\"",
     "requiresValue": true,
     "pattern": "\"{value}\"",
-    "placeholder": "exact phrase",
+    "placeholder": "climate adaptation plan",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Matched word for word, in this order.",
+    "inputLabel": "Phrase"
   },
   {
     "id": "exclude",
     "group": "Phrase and logic",
     "label": "-",
-    "description": "Exclude a word, phrase or site",
+    "description": "Exclude a word or phrase",
     "example": "jaguar -car",
     "requiresValue": true,
     "pattern": "-{value}",
-    "placeholder": "word or site",
-    "multiValue": false,
-    "quoteValue": true
+    "placeholder": "car",
+    "multiValue": true,
+    "quoteValue": true,
+    "builder": true,
+    "hint": "Sits in front of a word. Excluded sites have their own field above.",
+    "inputLabel": "Word to exclude"
   },
   {
     "id": "OR",
     "group": "Phrase and logic",
     "label": "OR",
-    "description": "Match either term",
+    "description": "Match either of two terms",
     "example": "solar OR wind",
-    "requiresValue": false,
-    "pattern": "OR",
-    "placeholder": "",
-    "multiValue": false,
-    "quoteValue": false
+    "requiresValue": true,
+    "pattern": "{value}",
+    "placeholder": "solar, wind",
+    "multiValue": true,
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Separate the terms with commas; each one is matched.",
+    "inputLabel": "Terms"
   },
   {
     "id": "group",
@@ -43,21 +52,26 @@
     "example": "(solar OR wind) subsidy",
     "requiresValue": true,
     "pattern": "({value})",
-    "placeholder": "grouped terms",
+    "placeholder": "solar OR wind",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Write the boolean expression inside the brackets.",
+    "inputLabel": "Expression"
   },
   {
     "id": "wildcard",
     "group": "Phrase and logic",
     "label": "*",
-    "description": "Wildcard for an unknown word",
+    "description": "Wildcard for a word you do not know",
     "example": "\"best * for beginners\"",
     "requiresValue": false,
     "pattern": "*",
     "placeholder": "",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": false,
+    "hint": "Written inside a quoted phrase, for example \"best * for beginners\"."
   },
   {
     "id": "AROUND",
@@ -65,35 +79,42 @@
     "label": "AROUND(n)",
     "description": "Two terms within n words of each other",
     "example": "solar AROUND(4) subsidy",
-    "requiresValue": true,
+    "requiresValue": false,
     "pattern": "AROUND({value})",
     "placeholder": "4",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": false,
+    "hint": "Written between two terms, for example solar AROUND(4) subsidy."
   },
   {
     "id": "range",
     "group": "Phrase and logic",
     "label": "..",
-    "description": "Number, year or price range",
+    "description": "A number, year or price range",
     "example": "laptop $500..$800",
     "requiresValue": true,
     "pattern": "{value}",
     "placeholder": "500..800",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Low and high value separated by two dots. A hyphen becomes two dots.",
+    "inputLabel": "Range"
   },
   {
     "id": "handle",
     "group": "Phrase and logic",
     "label": "@",
-    "description": "Social media handle (results vary)",
+    "description": "A social media handle. Results vary by platform",
     "example": "@username",
     "requiresValue": true,
     "pattern": "@{value}",
     "placeholder": "username",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Handle"
   },
   {
     "id": "site",
@@ -105,91 +126,110 @@
     "pattern": "site:{value}",
     "placeholder": "wikipedia.org",
     "multiValue": true,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Paste a full URL if you like; the protocol and path are dropped.",
+    "inputLabel": "Domain"
   },
   {
     "id": "inurl",
     "group": "Where to look",
     "label": "inurl:",
-    "description": "Word in the URL",
+    "description": "A word in the URL",
     "example": "inurl:blog",
     "requiresValue": true,
     "pattern": "inurl:{value}",
     "placeholder": "blog",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Word in the URL"
   },
   {
     "id": "allinurl",
     "group": "Where to look",
     "label": "allinurl:",
-    "description": "All words in the URL",
+    "description": "All the given words in the URL",
     "example": "allinurl:docs api",
     "requiresValue": true,
     "pattern": "allinurl:{value}",
     "placeholder": "docs api",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Words in the URL"
   },
   {
     "id": "intitle",
     "group": "Where to look",
     "label": "intitle:",
-    "description": "Word in the page title",
+    "description": "A word in the page title",
     "example": "intitle:report",
     "requiresValue": true,
     "pattern": "intitle:{value}",
     "placeholder": "report",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Word in the title"
   },
   {
     "id": "allintitle",
     "group": "Where to look",
     "label": "allintitle:",
-    "description": "All words in the title",
+    "description": "All the given words in the title",
     "example": "allintitle:annual budget",
     "requiresValue": true,
     "pattern": "allintitle:{value}",
     "placeholder": "annual budget",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Words in the title"
   },
   {
     "id": "intext",
     "group": "Where to look",
     "label": "intext:",
-    "description": "Word in the page body",
+    "description": "A word or phrase in the page body",
     "example": "intext:\"case study\"",
     "requiresValue": true,
     "pattern": "intext:{value}",
-    "placeholder": "case study",
+    "placeholder": "\"case study\"",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Put quotes around a phrase to keep its words together.",
+    "inputLabel": "Word or phrase in the page"
   },
   {
     "id": "allintext",
     "group": "Where to look",
     "label": "allintext:",
-    "description": "All words in the body",
+    "description": "All the given words in the body",
     "example": "allintext:budget 2025 summary",
     "requiresValue": true,
     "pattern": "allintext:{value}",
     "placeholder": "budget 2025 summary",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Words in the page"
   },
   {
     "id": "inanchor",
     "group": "Where to look",
     "label": "inanchor:",
-    "description": "Word in the link text pointing to the page",
+    "description": "A word in the link text pointing at the page",
     "example": "inanchor:pricing",
     "requiresValue": true,
     "pattern": "inanchor:{value}",
     "placeholder": "pricing",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Google returns fewer results for this one.",
+    "inputLabel": "Word in the link text"
   },
   {
     "id": "filetype",
@@ -201,7 +241,10 @@
     "pattern": "filetype:{value}",
     "placeholder": "pdf",
     "multiValue": true,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Separate several types with commas.",
+    "inputLabel": "File type"
   },
   {
     "id": "ext",
@@ -213,19 +256,24 @@
     "pattern": "ext:{value}",
     "placeholder": "docx",
     "multiValue": true,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "File extension"
   },
   {
     "id": "source",
     "group": "What kind",
     "label": "source:",
-    "description": "A news publisher, when searching news",
+    "description": "A news publisher, in Google News",
     "example": "source:bbc",
     "requiresValue": true,
     "pattern": "source:{value}",
     "placeholder": "bbc",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "Only has an effect on the News tab.",
+    "inputLabel": "Publisher"
   },
   {
     "id": "after",
@@ -237,7 +285,10 @@
     "pattern": "after:{value}",
     "placeholder": "2025-01-01",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "A year, or a full date as 2025-01-01.",
+    "inputLabel": "After date"
   },
   {
     "id": "before",
@@ -249,18 +300,23 @@
     "pattern": "before:{value}",
     "placeholder": "2024-12-31",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "hint": "A year, or a full date as 2024-12-31.",
+    "inputLabel": "Before date"
   },
   {
     "id": "define",
     "group": "Answer boxes",
     "label": "define:",
-    "description": "Dictionary definition",
+    "description": "A dictionary definition",
     "example": "define:serendipity",
     "requiresValue": true,
     "pattern": "define:{value}",
     "placeholder": "serendipity",
     "multiValue": false,
-    "quoteValue": false
+    "quoteValue": false,
+    "builder": true,
+    "inputLabel": "Word"
   }
 ]

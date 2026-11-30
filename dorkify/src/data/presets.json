@@ -4,188 +4,631 @@
     "group": "Study",
     "label": "Lecture notes and papers",
     "pattern": "{topic} filetype:pdf",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "climate adaptation" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    }
   },
   {
     "id": "slides",
     "group": "Study",
     "label": "Slides on a topic",
     "pattern": "{topic} (filetype:ppt OR filetype:pptx)",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "filetype", "values": ["ppt", "pptx"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "linear algebra" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "filetype", "values": ["ppt", "pptx"] }]
+    }
+  },
+  {
+    "id": "textbooks",
+    "group": "Study",
+    "label": "Free textbooks and ebooks",
+    "pattern": "{topic} (textbook OR ebook) (filetype:pdf OR filetype:epub)",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "microeconomics" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "group", "values": ["textbook OR ebook"] },
+        { "id": "filetype", "values": ["pdf", "epub"] }
+      ]
+    }
+  },
+  {
+    "id": "theses",
+    "group": "Study",
+    "label": "Theses and dissertations",
+    "pattern": "{topic} (thesis OR dissertation) filetype:pdf",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "urban heat islands" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "group", "values": ["thesis OR dissertation"] },
+        { "id": "filetype", "values": ["pdf"] }
+      ]
+    }
+  },
+  {
+    "id": "past-papers",
+    "group": "Study",
+    "label": "Past exam papers",
+    "pattern": "{topic} (\"past paper\" OR exam) filetype:pdf",
+    "fields": [{ "key": "topic", "label": "Subject", "placeholder": "organic chemistry" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "group", "values": ["\"past paper\" OR exam"] },
+        { "id": "filetype", "values": ["pdf"] }
+      ]
+    }
+  },
+  {
+    "id": "cheat-sheets",
+    "group": "Study",
+    "label": "Cheat sheets",
+    "pattern": "{topic} \"cheat sheet\" filetype:pdf",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "regular expressions" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "cheat sheet",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    }
   },
   {
     "id": "official-academic",
     "group": "Research",
     "label": "Official and academic sources",
     "pattern": "{topic} (site:.gov OR site:.edu)",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "site", "values": [".gov", ".edu"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "air quality standards" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": [".gov", ".edu"] }]
+    }
   },
   {
     "id": "indonesian-gov",
     "group": "Research",
     "label": "Indonesian government sources",
     "pattern": "{topic} site:go.id",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "site", "values": ["go.id"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "subsidi energi" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["go.id"] }]
+    }
+  },
+  {
+    "id": "indonesian-university",
+    "group": "Research",
+    "label": "Indonesian university sources",
+    "pattern": "{topic} site:ac.id",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "kualitas udara" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["ac.id"] }]
+    }
+  },
+  {
+    "id": "preprints",
+    "group": "Research",
+    "label": "Preprints on arXiv",
+    "pattern": "{topic} site:arxiv.org",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "diffusion models" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["arxiv.org"] }]
+    }
+  },
+  {
+    "id": "datasets",
+    "group": "Research",
+    "label": "Datasets and statistics",
+    "pattern": "{topic} statistics (filetype:csv OR filetype:xlsx)",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "household income" }],
+    "patch": {
+      "keywords": "{topic} statistics",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "filetype", "values": ["csv", "xlsx"] }]
+    }
   },
   {
     "id": "recent-coverage",
     "group": "Research",
-    "label": "Recent coverage only",
+    "label": "Coverage from this year",
     "pattern": "{topic} after:2025-01-01",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "after", "values": ["2025-01-01"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "carbon tax" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "after", "values": ["2025-01-01"] }]
+    }
   },
   {
-    "id": "quote-original",
+    "id": "fact-check",
+    "group": "Research",
+    "label": "Fact-check a claim",
+    "pattern": "{topic} (intitle:\"fact check\" OR intitle:hoax)",
+    "fields": [{ "key": "topic", "label": "Claim", "placeholder": "boiling water freezes faster" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["intitle:\"fact check\" OR intitle:hoax"] }]
+    }
+  },
+  {
+    "id": "exact-quote",
     "group": "Research",
     "label": "Original wording of a quote",
     "pattern": "\"{phrase}\"",
-    "fields": ["phrase"],
-    "keywords": "",
-    "exactPhrase": "{phrase}",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": []
+    "fields": [{ "key": "phrase", "label": "Quote", "placeholder": "the medium is the message" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "{phrase}",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": []
+    }
   },
   {
-    "id": "reviews-no-ads",
+    "id": "opposing-views",
+    "group": "Research",
+    "label": "Opposing views",
+    "pattern": "{topic} (criticism OR drawbacks OR alternatives)",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "four-day work week" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["criticism OR drawbacks OR alternatives"] }]
+    }
+  },
+  {
+    "id": "reviews-without-ads",
     "group": "Shopping",
     "label": "Reviews without ads",
     "pattern": "{product} review -ads -sponsored",
-    "fields": ["product"],
-    "keywords": "{product} review",
-    "exactPhrase": "",
-    "excludeWords": ["ads", "sponsored"],
-    "excludeSites": [],
-    "operators": []
+    "fields": [{ "key": "product", "label": "Product", "placeholder": "mechanical keyboard" }],
+    "patch": {
+      "keywords": "{product} review",
+      "exactPhrase": "",
+      "excludeWords": ["ads", "sponsored"],
+      "excludeSites": [],
+      "operators": []
+    }
+  },
+  {
+    "id": "price-range",
+    "group": "Shopping",
+    "label": "Price range",
+    "pattern": "{product} {min}..{max}",
+    "fields": [
+      { "key": "product", "label": "Product", "placeholder": "laptop" },
+      { "key": "min", "label": "Lowest price", "placeholder": "500" },
+      { "key": "max", "label": "Highest price", "placeholder": "800" }
+    ],
+    "patch": {
+      "keywords": "{product}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "range", "values": ["{min}..{max}"] }]
+    }
+  },
+  {
+    "id": "compare-products",
+    "group": "Shopping",
+    "label": "Compare two products",
+    "pattern": "{product} (intitle:vs OR intitle:comparison)",
+    "fields": [{ "key": "product", "label": "Products", "placeholder": "kindle paperwhite" }],
+    "patch": {
+      "keywords": "{product}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["intitle:vs OR intitle:comparison"] }]
+    }
   },
   {
     "id": "manuals",
     "group": "Shopping",
     "label": "Manuals and spec sheets",
     "pattern": "{product} (manual OR datasheet) filetype:pdf",
-    "fields": ["product"],
-    "keywords": "{product} (manual OR datasheet)",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    "fields": [{ "key": "product", "label": "Product", "placeholder": "thinkpad t14" }],
+    "patch": {
+      "keywords": "{product}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "group", "values": ["manual OR datasheet"] },
+        { "id": "filetype", "values": ["pdf"] }
+      ]
+    }
   },
   {
     "id": "company-jobs",
     "group": "Careers",
     "label": "Job pages on a company site",
     "pattern": "site:{domain} (intitle:careers OR intitle:jobs)",
-    "fields": ["domain"],
-    "keywords": "",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [
-      { "id": "site", "values": ["{domain}"] },
-      { "id": "intitle", "values": ["careers", "jobs"] }
-    ]
+    "fields": [{ "key": "domain", "label": "Company domain", "placeholder": "stripe.com" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "group", "values": ["intitle:careers OR intitle:jobs"] }
+      ]
+    }
+  },
+  {
+    "id": "internships",
+    "group": "Careers",
+    "label": "Internships",
+    "pattern": "{field} (intitle:internship OR intitle:magang)",
+    "fields": [{ "key": "field", "label": "Field", "placeholder": "accounting" }],
+    "patch": {
+      "keywords": "{field}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["intitle:internship OR intitle:magang"] }]
+    }
+  },
+  {
+    "id": "remote-jobs",
+    "group": "Careers",
+    "label": "Remote jobs",
+    "pattern": "{role} remote (intitle:jobs OR intitle:careers)",
+    "fields": [{ "key": "role", "label": "Role", "placeholder": "data analyst" }],
+    "patch": {
+      "keywords": "{role} remote",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["intitle:jobs OR intitle:careers"] }]
+    }
+  },
+  {
+    "id": "cv-templates",
+    "group": "Careers",
+    "label": "Résumé and CV templates",
+    "pattern": "{role} template (resume OR cv) (filetype:docx OR filetype:pdf)",
+    "fields": [{ "key": "role", "label": "Role", "placeholder": "product manager" }],
+    "patch": {
+      "keywords": "{role} template",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "group", "values": ["resume OR cv"] },
+        { "id": "filetype", "values": ["docx", "pdf"] }
+      ]
+    }
+  },
+  {
+    "id": "official-docs",
+    "group": "Developers",
+    "label": "Official documentation",
+    "pattern": "{topic} (inurl:docs OR intitle:documentation)",
+    "fields": [{ "key": "topic", "label": "Library or topic", "placeholder": "postgres jsonb" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "group", "values": ["inurl:docs OR intitle:documentation"] }]
+    }
   },
   {
     "id": "github-code",
     "group": "Developers",
     "label": "Code on GitHub",
     "pattern": "{topic} site:github.com",
-    "fields": ["topic"],
-    "keywords": "{topic}",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "site", "values": ["github.com"] }]
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "svelte drag and drop" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["github.com"] }]
+    }
   },
   {
-    "id": "error-fix",
+    "id": "fix-error",
     "group": "Developers",
     "label": "Fix an error message",
     "pattern": "\"{error}\" (site:stackoverflow.com OR site:github.com)",
-    "fields": ["error"],
-    "keywords": "",
-    "exactPhrase": "{error}",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "site", "values": ["stackoverflow.com", "github.com"] }]
+    "fields": [{ "key": "error", "label": "Error message", "placeholder": "TypeError: x is not a function" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "{error}",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["stackoverflow.com", "github.com"] }]
+    }
   },
   {
-    "id": "city-itinerary",
+    "id": "tutorials",
+    "group": "Developers",
+    "label": "Tutorials",
+    "pattern": "{topic} intitle:tutorial",
+    "fields": [{ "key": "topic", "label": "Topic", "placeholder": "rust lifetimes" }],
+    "patch": {
+      "keywords": "{topic}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "intitle", "values": ["tutorial"] }]
+    }
+  },
+  {
+    "id": "city-itineraries",
     "group": "Travel",
     "label": "City itineraries",
     "pattern": "{city} itinerary filetype:pdf",
-    "fields": ["city"],
-    "keywords": "{city} itinerary",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    "fields": [{ "key": "city", "label": "City", "placeholder": "Yogyakarta" }],
+    "patch": {
+      "keywords": "{city} itinerary",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "filetype", "values": ["pdf"] }]
+    }
+  },
+  {
+    "id": "local-tips",
+    "group": "Travel",
+    "label": "Local tips from forums",
+    "pattern": "{city} (site:reddit.com OR site:tripadvisor.com)",
+    "fields": [{ "key": "city", "label": "City", "placeholder": "Lisbon" }],
+    "patch": {
+      "keywords": "{city}",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["reddit.com", "tripadvisor.com"] }]
+    }
+  },
+  {
+    "id": "tourism-sites",
+    "group": "Travel",
+    "label": "Official tourism sites",
+    "pattern": "{city} tourism site:go.id",
+    "fields": [{ "key": "city", "label": "City", "placeholder": "Bandung" }],
+    "patch": {
+      "keywords": "{city} tourism",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["go.id"] }]
+    }
   },
   {
     "id": "indexed-pages",
     "group": "Webmaster and SEO",
     "label": "What Google has indexed",
     "pattern": "site:{domain}",
-    "fields": ["domain"],
-    "keywords": "",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [{ "id": "site", "values": ["{domain}"] }]
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [{ "id": "site", "values": ["{domain}"] }]
+    }
   },
   {
-    "id": "own-backups",
+    "id": "indexed-documents",
+    "group": "Webmaster and SEO",
+    "label": "Indexed documents",
+    "pattern": "site:{domain} (filetype:pdf OR filetype:docx)",
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "filetype", "values": ["pdf", "docx"] }
+      ]
+    }
+  },
+  {
+    "id": "subdomains",
+    "group": "Webmaster and SEO",
+    "label": "Find subdomains",
+    "pattern": "site:*.{domain} -site:www.{domain}",
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": ["www.{domain}"],
+      "operators": [{ "id": "site", "values": ["*.{domain}"] }]
+    }
+  },
+  {
+    "id": "pages-by-keyword",
+    "group": "Webmaster and SEO",
+    "label": "Pages by keyword",
+    "pattern": "site:{domain} intext:{keyword}",
+    "fields": [
+      { "key": "domain", "label": "Your domain", "placeholder": "example.com" },
+      { "key": "keyword", "label": "Keyword", "placeholder": "pricing" }
+    ],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "intext", "values": ["{keyword}"] }
+      ]
+    }
+  },
+  {
+    "id": "brand-mentions",
+    "group": "Webmaster and SEO",
+    "label": "Mentions of my brand elsewhere",
+    "pattern": "\"{brand}\" -site:{domain}",
+    "fields": [
+      { "key": "brand", "label": "Brand", "placeholder": "Dorkify" },
+      { "key": "domain", "label": "Your domain", "placeholder": "example.com" }
+    ],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "{brand}",
+      "excludeWords": [],
+      "excludeSites": ["{domain}"],
+      "operators": []
+    }
+  },
+  {
+    "id": "copied-content",
+    "group": "Webmaster and SEO",
+    "label": "Copied content",
+    "pattern": "\"{phrase}\" -site:{domain}",
+    "fields": [
+      { "key": "phrase", "label": "Sentence from your page", "placeholder": "we build tools for writers" },
+      { "key": "domain", "label": "Your domain", "placeholder": "example.com" }
+    ],
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "{phrase}",
+      "excludeWords": [],
+      "excludeSites": ["{domain}"],
+      "operators": []
+    }
+  },
+  {
+    "id": "exposed-backups",
     "group": "Own-site exposure check",
     "label": "Logs, backups and database dumps",
     "pattern": "site:{domain} (filetype:log OR filetype:bak OR filetype:sql)",
-    "fields": ["domain"],
-    "keywords": "",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [
-      { "id": "site", "values": ["{domain}"] },
-      { "id": "filetype", "values": ["log", "bak", "sql"] }
-    ]
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "ownSite": true,
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "filetype", "values": ["log", "bak", "sql"] }
+      ]
+    }
   },
   {
-    "id": "own-admin",
+    "id": "config-files",
+    "group": "Own-site exposure check",
+    "label": "Config files",
+    "pattern": "site:{domain} (filetype:conf OR filetype:ini OR filetype:yml)",
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "ownSite": true,
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "filetype", "values": ["conf", "ini", "yml"] }
+      ]
+    }
+  },
+  {
+    "id": "directory-listings",
+    "group": "Own-site exposure check",
+    "label": "Open directory listings",
+    "pattern": "site:{domain} intitle:\"index of\"",
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "ownSite": true,
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "intitle", "values": ["\"index of\""] }
+      ]
+    }
+  },
+  {
+    "id": "admin-pages",
     "group": "Own-site exposure check",
     "label": "Indexed admin and login pages",
     "pattern": "site:{domain} (inurl:admin OR inurl:login)",
-    "fields": ["domain"],
-    "keywords": "",
-    "exactPhrase": "",
-    "excludeWords": [],
-    "excludeSites": [],
-    "operators": [
-      { "id": "site", "values": ["{domain}"] },
-      { "id": "inurl", "values": ["admin", "login"] }
-    ]
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "ownSite": true,
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "group", "values": ["inurl:admin OR inurl:login"] }
+      ]
+    }
+  },
+  {
+    "id": "internal-documents",
+    "group": "Own-site exposure check",
+    "label": "Documents marked internal",
+    "pattern": "site:{domain} (\"internal use only\" OR confidential) filetype:pdf",
+    "fields": [{ "key": "domain", "label": "Your domain", "placeholder": "example.com" }],
+    "ownSite": true,
+    "patch": {
+      "keywords": "",
+      "exactPhrase": "",
+      "excludeWords": [],
+      "excludeSites": [],
+      "operators": [
+        { "id": "site", "values": ["{domain}"] },
+        { "id": "group", "values": ["\"internal use only\" OR confidential"] },
+        { "id": "filetype", "values": ["pdf"] }
+      ]
+    }
   }
 ]

@@ -1,0 +1,35 @@
+{
+  "site": {
+    "label": "Domain types",
+    "options": [".gov", ".edu", ".org", ".go.id", ".ac.id", ".sch.id"]
+  },
+  "filetype": {
+    "label": "Common file types",
+    "options": [
+      "pdf",
+      "doc",
+      "docx",
+      "rtf",
+      "odt",
+      "txt",
+      "epub",
+      "xls",
+      "xlsx",
+      "csv",
+      "ods",
+      "xml",
+      "json",
+      "ppt",
+      "pptx",
+      "odp",
+      "html",
+      "php",
+      "kml",
+      "kmz"
+    ]
+  },
+  "ext": {
+    "label": "Common extensions",
+    "options": ["pdf", "docx", "xlsx", "pptx", "csv", "json", "xml"]
+  }
+}

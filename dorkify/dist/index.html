@@ -1,13 +1,53 @@
-<!DOCTYPE html>
-<html lang="en" class="h-full">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dorkify</title>
-  <script type="module" crossorigin src="/dorkify/assets/index-8Twp23jc.js"></script>
-  <link rel="stylesheet" crossorigin href="/dorkify/assets/index-DmhmiouG.css">
-</head>
-<body class="bg-background text-textPrimary min-h-screen flex flex-col">
-  <div id="root" class="flex-1"></div>
-</body>
+<!doctype html>
+<html lang="id" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dorkify — Pembangun Kueri Google untuk Riset dan Audit</title>
+    <meta
+      name="description"
+      content="Bangun kueri Google search dengan operator site:, filetype:, intitle: dan lainnya. Alat gratis, pribadi, tanpa akun dan tanpa pelacakan."
+    />
+    <meta name="theme-color" content="#161c1a" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dorkify" />
+    <meta property="og:title" content="Dorkify — Pembangun Kueri Google untuk Riset dan Audit" />
+    <meta
+      property="og:description"
+      content="Kombinasikan operator Google tanpa harus menghafal sintaksis. Bangun, salin dan bukalah kueri sendirian. Gratis, static, tanpa pelacakan."
+    />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        var saved = localStorage.getItem('dorkify-theme');
+        document.documentElement.dataset.theme =
+          saved === 'light' || saved === 'dark' ? saved : 'dark';
+      } catch (error) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+      try {
+        var lang = localStorage.getItem('dorkify-language');
+        document.documentElement.lang = lang || 'id';
+      } catch (error) {
+        document.documentElement.lang = 'id';
+      }
+    </script>
+    <script type="module" crossorigin src="./assets/index-DSMzHH6l.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-kQZ2fiCz.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="max-width: 640px; margin: 80px auto; padding: 0 24px; font-family: system-ui, sans-serif; line-height: 1.6; color: #e7e6dd; background: #161c1a">
+        <h1 style="font-size: 28px">Dorkify butuh JavaScript</h1>
+        <p>
+          Pembuat kueri berjalan seluruhnya di browser Anda, sehingga butuh JavaScript yang
+          aktif. Tidak ada yang dikirim ke server. Anda masih bisa menggunakan operator Google
+          dengan mengetikkannya ke Google sendiri.
+        </p>
+      </div>
+    </noscript>
+  </body>
 </html>
